@@ -243,6 +243,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .rv{transition:opacity .7s,transform .7s}
 .rv.pre{opacity:.001;transform:translateY(26px)}
 
+
+/* ===== Portafolio real ===== */
+.pff{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pff button{font:500 14px Inter,sans-serif;color:var(--mute);background:var(--pan);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s}
+.pff button b{font-weight:600;color:var(--pt);margin-left:4px;opacity:.7}
+.pff button:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--pt)}
+.pff button.on{color:#fff;background:linear-gradient(100deg,var(--sa2),var(--sa));box-shadow:none}.pff button.on b{color:#fff;opacity:.85}
+.pfg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.pfc{transition:opacity .35s,transform .35s}
+.pfc.out{opacity:0;transform:scale(.96)}.pfc[hidden]{display:none}
+.pfc a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--pan);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pfc a:hover,.pfc a:focus-visible{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(91,140,255,.6),0 24px 50px -24px rgba(91,140,255,.55)}
+.pfi{position:relative;aspect-ratio:16/10.6;overflow:hidden;background:#0d1326}
+.pfb{position:absolute;inset:0 0 auto;z-index:1;height:24px;display:flex;align-items:center;gap:5px;padding:0 10px;background:rgba(11,16,32,.82);backdrop-filter:blur(6px)}
+.pfb i{width:7px;height:7px;border-radius:50%;background:#3a4563}
+.pfb span{margin-left:8px;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfi img{position:absolute;inset:24px 0 0;width:100%;height:calc(100% - 24px);object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pfi img.tall{object-position:center 30%}
+.pfc a:hover img{transform:scale(1.05)}
+.pft{display:grid;gap:6px;padding:18px 20px 20px;flex:1;align-content:start}
+.pfn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aq)}
+.pft h3{margin:0;font:600 19px Sora,sans-serif}
+.pft p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.pft em{font-style:normal;font-weight:600;font-size:14px;color:var(--sa);margin-top:6px}
+.pfc a:hover em{color:var(--aq)}
+
 /* ===== E2 pantalla de carga ===== */
 .ld{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;animation:ldout .7s 1.3s cubic-bezier(.7,0,.3,1) forwards}
 .ld>div{display:grid;gap:18px;justify-items:center}
@@ -374,7 +400,7 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
   <a class="logo" href="#inicio"><img src="estrella-blanca.png" alt="">Nebula Studio</a>
   <ul id="menu">
    <li><a href="#servicios">Servicios</a></li>
-   <li><a href="#galeria">Proyectos</a></li>
+   <li><a href="#portafolio">Portafolio</a></li>
    <li><a href="#planes">Planes</a></li>
    <li><a href="#cotiza">Cotizador</a></li>
    <li><a href="#faq">Preguntas</a></li>
@@ -389,7 +415,7 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
   <div class="txt">
    <h1>Webs premium para que tu <span class="rot" id="rot">negocio</span> se vea grande</h1>
    <p class="lead">Diseño exclusivo, desarrollo a la medida y acompañamiento real. Tú nos cuentas la idea; nosotros la convertimos en una web que genera confianza desde el primer clic.</p>
-   <div class="cta"><a class="btn p" href="#contacto">Cotizar mi proyecto</a><a class="btn g" href="#galeria">Ver la vitrina</a></div>
+   <div class="cta"><a class="btn p" href="#contacto">Cotizar mi proyecto</a><a class="btn g" href="#portafolio">Ver el portafolio</a></div>
    <div class="kp">
     <div><b>Exclusivo</b><span>Sin plantillas</span></div>
     <div><b>Seguro</b><span>Certificado SSL</span></div>
@@ -409,6 +435,33 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
  <div class="wrap">
   <div class="head"><div><h2>Servicios</h2><p class="lead">Desde una página para tu campaña hasta una tienda completa.</p></div></div>
   <div class="bento" id="bento"></div>
+ </div>
+</section>
+
+<section class="band" id="portafolio">
+ <div class="wrap">
+  <div class="head"><div><h2>Portafolio: proyectos reales, en línea</h2><p class="lead">18 webs y sistemas en 9 sectores. Cada uno nace de la identidad de su marca, ninguno sale de una plantilla. Ábrelos y recórrelos.</p></div></div>
+  <div class="pff" id="pff" role="group" aria-label="Filtrar por sector"><button class="on" data-f="*" aria-pressed="true">Todos <b>18</b></button><button data-f="hoteles" aria-pressed="false">Hoteles <b>6</b></button><button data-f="spa" aria-pressed="false">Spa <b>1</b></button><button data-f="marca" aria-pressed="false">Marca personal <b>2</b></button><button data-f="cafe" aria-pressed="false">Café <b>3</b></button><button data-f="turismo" aria-pressed="false">Turismo <b>1</b></button><button data-f="inmobiliaria" aria-pressed="false">Inmobiliaria <b>1</b></button><button data-f="sistemas" aria-pressed="false">Sistemas <b>2</b></button><button data-f="moda" aria-pressed="false">Moda <b>1</b></button><button data-f="detalles" aria-pressed="false">Detalles <b>1</b></button></div>
+  <ul class="pfg" id="pfg">
+<li class="pfc" data-c="hoteles"><a href="https://www.casaloscurazaos.com/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>casaloscurazaos.com</span></div><img src="portafolio/curazaos-desk.webp" alt="Sitio web de Casa Los Curazaos" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">01 · Hoteles</span><h3>Casa Los Curazaos</h3><p>Cabañas privadas con jacuzzi en Llanogrande.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="hoteles"><a href="https://bayronlondonoc.github.io/websites-examples/hotel-tres-altares/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/altares-desk.webp" alt="Sitio web de Hotel Tres Altares" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">02 · Hoteles</span><h3>Hotel Tres Altares</h3><p>Hotel de pueblo con alma en Sabaneta, Antioquia.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="hoteles"><a href="https://bayronlondonoc.github.io/mint-medellin/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/mint-desk.webp" alt="Sitio web de MINT Medellín" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">03 · Hoteles</span><h3>MINT Medellín</h3><p>Apart-hotel de lujo en El Poblado.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="hoteles"><a href="https://bayronlondonoc.github.io/hotel-moet-medellin/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/moet-desk.webp" alt="Sitio web de Hotel moët Medellín" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">04 · Hoteles</span><h3>Hotel moët Medellín</h3><p>Hotel boutique en Provenza, El Poblado.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="hoteles"><a href="https://bayronlondonoc.github.io/propuesta-el-nido-acacias/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/nido-desk.webp" alt="Sitio web de El Nido Acacias" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">05 · Hoteles</span><h3>El Nido Acacias</h3><p>Ecohotel con reserva y pago en línea en Acacías, Meta.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="hoteles"><a href="https://bayronlondonoc.github.io/websites-examples/hotel-eden-parque-del-cafe/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/eden-desk.webp" alt="Sitio web de Hotel El Edén" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">06 · Hoteles</span><h3>Hotel El Edén</h3><p>Casona cafetera junto al Parque del Café, en el Quindío.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="spa"><a href="https://www.olivespamedellin.com/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>olivespamedellin.com</span></div><img src="portafolio/olive-desk.webp" alt="Sitio web de Olivé Spa" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">07 · Spa</span><h3>Olivé Spa</h3><p>Spa en Medellín con una web tan tranquila como su experiencia.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="marca"><a href="https://website-eta-rosy-12.vercel.app/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>website-eta-rosy-12.vercel.app</span></div><img src="portafolio/camilo-desk.webp" alt="Sitio web de Camilo Ramírez" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">08 · Marca personal</span><h3>Camilo Ramírez</h3><p>Asesor inmobiliario de lujo en Antioquia: colección privada y consultoría.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="marca"><a href="https://bayronlondonoc.github.io/jhoana-osorio-arquitecta/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/jhoana-desk.webp" alt="Sitio web de Jhoana Osorio · Arquitecta" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">09 · Marca personal</span><h3>Jhoana Osorio · Arquitecta</h3><p>Portafolio de diseño interior, modelado 3D y renders.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="cafe"><a href="https://cafevereda-co.vercel.app/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>cafevereda-co.vercel.app</span></div><img src="portafolio/vereda-desk.webp" alt="Sitio web de Vereda" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">10 · Café</span><h3>Vereda</h3><p>Café de origen de Sevilla, Valle, con tienda y envíos a toda Colombia.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="cafe"><a href="https://bayronlondonoc.github.io/cafe-conexion/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/conexion-desk.webp" alt="Sitio web de Café Conexión" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">11 · Café</span><h3>Café Conexión</h3><p>Café y brunch en Laureles, con un colibrí animado en la portada.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="cafe"><a href="https://bayronlondonoc.github.io/cafe-conexion/menu/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/carta-desk.webp" alt="Sitio web de Carta de Café Conexión" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">12 · Café</span><h3>Carta de Café Conexión</h3><p>Menú digital con buscador por plato o ingrediente, desde el QR de la mesa.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="turismo"><a href="https://www.raices.travel/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>raices.travel</span></div><img src="portafolio/raices-desk.webp" alt="Sitio web de Raíces" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">13 · Turismo</span><h3>Raíces</h3><p>Mayorista de turismo: planes por Colombia y cotización por WhatsApp.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="inmobiliaria"><a href="https://bayronlondono.com/inmobiliaria.html" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondono.com</span></div><img src="portafolio/inmobiliaria-desk.webp" alt="Sitio web de Inmobiliaria · Bayron Londoño" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">14 · Inmobiliaria</span><h3>Inmobiliaria · Bayron Londoño</h3><p>Propiedades en venta y arriendo, presentadas sin ruido.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="sistemas"><a href="https://bayronlondonoc.github.io/propuesta-skin-celle/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/skin-desk.webp" alt="Sitio web de Skin Celle" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">15 · Sistemas</span><h3>Skin Celle</h3><p>Clínica dermatológica: sitio, panel, tienda, análisis y CRM conectados.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="sistemas"><a href="https://bayronlondonoc.github.io/barber-saas/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/barber-desk.webp" alt="Sitio web de Barber SaaS" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">16 · Sistemas</span><h3>Barber SaaS</h3><p>Sistema para barberías que agenda y se administra solo.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="moda"><a href="https://bayronlondonoc.github.io/madame-web/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondonoc.github.io</span></div><img src="portafolio/madame-desk.webp" alt="Sitio web de Madame" loading="lazy" decoding="async" width="640" height="400"></div><div class="pft"><span class="pfn">17 · Moda</span><h3>Madame</h3><p>Propuesta de tienda de vestidos con la elegancia de los 80.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+<li class="pfc" data-c="detalles"><a href="https://bayronlondono.com/demos/tulipan/" target="_blank" rel="noopener"><div class="pfi"><div class="pfb"><i></i><i></i><i></i><span>bayronlondono.com</span></div><img src="portafolio/tulipan-mobile.webp" alt="Sitio web de Cartas e invitaciones" loading="lazy" decoding="async" width="640" height="400" class="tall"></div><div class="pft"><span class="pfn">18 · Detalles</span><h3>Cartas e invitaciones</h3><p>Sobres con sello, tulipanes que florecen y cartas sorpresa.</p><em>Ver sitio <span aria-hidden="true">↗</span></em></div></a></li>
+  </ul>
  </div>
 </section>
 
@@ -432,7 +485,7 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
 
 <section class="band gal" id="galeria">
  <div class="wrap">
-  <div class="head"><div><h2>Vitrina: del boceto a la web final</h2><p class="lead">Elige un proyecto y compáralo como prefieras: deslizando, lado a lado o alternando.</p></div></div>
+  <div class="head"><div><h2>Del boceto a la web final</h2><p class="lead">Así convertimos una idea en web. Estos son ejemplos ilustrativos: compáralos deslizando, lado a lado o alternando.</p></div></div>
   <div class="show">
    <div class="list" id="list" role="tablist" aria-label="Proyectos"></div>
    <div class="viewer">
@@ -648,7 +701,7 @@ $('#f').addEventListener('submit',e=>{
 
 const links=[...document.querySelectorAll('#menu a')];
 const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['servicios','galeria','planes','cotiza','faq'].forEach(id=>ioN.observe(document.getElementById(id)));
+['servicios','portafolio','planes','cotiza','faq'].forEach(id=>ioN.observe(document.getElementById(id)));
 
 /* D1: cotizador (precios de ejemplo) */
 const money=n=>'$'+(Math.round(n/10000)*10000).toLocaleString('es-CO');
@@ -749,10 +802,15 @@ const one=R.map(r=>`<span>${r}</span>`).join('');
 $('#mq').innerHTML=one+one.replace(/<span>/g,'<span aria-hidden="true">');
 /* luz que sigue el cursor */
 document.querySelectorAll('.bento article,.pr li').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+
+/* filtro del portafolio */
+(()=>{const bs=[...document.querySelectorAll('#pff button')],cs=[...document.querySelectorAll('.pfc')];
+bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+cs.forEach(c=>{const show=f==='*'||c.dataset.c===f;if(show){c.hidden=false;requestAnimationFrame(()=>c.classList.remove('out'))}else{c.classList.add('out');c.hidden=true}})}))})();
 /* aparición al hacer scroll (solo lo que está más abajo de la primera pantalla) */
 if(live){
- const els=[...document.querySelectorAll('.head,.bento article,.show,.ct .box')].filter(el=>el.getBoundingClientRect().top>innerHeight);
- els.forEach((el,i)=>{el.classList.add('rv','pre');if(el.matches('.bento article'))el.style.transitionDelay=(i%5*.08)+'s'});
+ const els=[...document.querySelectorAll('.head,.bento article,.pfc,.show,.ct .box')].filter(el=>el.getBoundingClientRect().top>innerHeight);
+ els.forEach((el,i)=>{el.classList.add('rv','pre');if(el.matches('.bento article,.pfc'))el.style.transitionDelay=(i%3*.08)+'s'});
  const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.remove('pre');ioR.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';t.classList.remove('rv')},1200)}}),{rootMargin:'0px 0px -8% 0px'});
  els.forEach(el=>ioR.observe(el));
 }
