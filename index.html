@@ -310,6 +310,28 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
 @keyframes pop{0%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:none}}
 @keyframes grow{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @keyframes puls{50%{box-shadow:0 0 0 1.6cqi rgba(255,255,255,.3)}}
+/* hero: vitrina del portafolio real */
+.hsh{position:relative;display:block;aspect-ratio:16/10.5;overflow:hidden;background:#F5EFE6;cursor:pointer}
+.hsh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transform:scale(1.06);transition:opacity .9s ease,transform 7s linear}
+.hsh img.on{opacity:1;transform:scale(1)}
+.hsh::after{content:"Ver en el portafolio →";position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(43,33,28,.82);color:#fff;font:600 13px Inter,sans-serif;opacity:0;transform:translateY(6px);transition:all .3s;backdrop-filter:blur(6px)}
+.hsh:hover::after,.hsh:focus-visible::after{opacity:1;transform:none}
+.hsh:focus-visible{outline:3px solid var(--sa);outline-offset:-3px}
+.hcap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;position:relative;z-index:1}
+.hcn{display:grid;gap:2px;min-width:0}
+.hcn b{font:600 18px Fraunces,Georgia,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcn em{font:500 12px 'JetBrains Mono',monospace;font-style:normal;color:var(--mute)}
+.hcap.sw .hcn{animation:hcIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes hcIn{from{opacity:0;transform:translateY(6px)}}
+.hdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:all .35s}
+.hdots button.on{width:24px;background:var(--sa)}
+.hdots button:focus-visible{outline:2px solid var(--sa);outline-offset:2px}
+.hmore{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:15px;color:var(--mute);text-decoration:none;position:relative;z-index:1}
+.hmore b{color:var(--sa);border-bottom:2px solid var(--wood);padding-bottom:1px;transition:border-color .25s}
+.hmore span{color:var(--sa);transition:transform .25s}
+.hmore:hover b{border-color:var(--sa)}.hmore:hover span{transform:translateX(4px)}
+@media(max-width:600px){.hcap{flex-direction:column;align-items:flex-start;gap:10px}.hdots{justify-content:flex-start;gap:5px}.hdots button{width:6px;height:6px}.hdots button.on{width:16px}.hcn b{font-size:17px;white-space:normal}.hmore{display:block;font-size:14px;line-height:1.6}}
 .stp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;position:relative;z-index:1}
 .stp span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--pan);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute);transition:all .35s}
 .stp span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .35s}
@@ -585,8 +607,9 @@ requestAnimationFrame(frame)};requestAnimationFrame(frame)})();
    </div>
   </div>
   <div>
-   <div class="stackv"><div class="frame tilt" id="tilt"><div class="bar"><i></i><i></i><i></i><span id="hurl">tunegocio.com</span></div><div class="bld" id="bld" role="img" aria-label="Animación: un boceto se convierte en una página web terminada"></div></div></div>
-   <div class="stp" id="stp"><span class="on">Boceto del cliente</span><span>Diseño</span><span>Web lista</span></div>
+   <div class="stackv"><div class="frame tilt" id="tilt"><div class="bar"><i></i><i></i><i></i><span id="hurl">tunegocio.com</span></div><a class="hsh" id="hsh" href="#portafolio" aria-label="Webs que hemos hecho. Ir al portafolio"></a></div></div>
+   <div class="hcap" id="hcap" aria-live="polite"><span class="hcn"><b id="hcn"></b><em id="hcs"></em></span><span class="hdots" id="hdots"></span></div>
+   <a class="hmore" href="#portafolio">¿Quieres ver más? <b>Conoce todos nuestros trabajos</b> <span aria-hidden="true">→</span></a>
   </div>
  </div>
 </header>
@@ -767,20 +790,22 @@ const ba=(el,p,label)=>{
 const slug=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* B2: la web se arma sola */
-const bld=$('#bld'),stp=[...$('#stp').children],ORD=[3,2,1,0,5,4];let hi=0,st=[];
-const step=k=>stp.forEach((s,i)=>s.classList.toggle('on',i===k));
-const build=()=>{
- const p=P[ORD[hi++%ORD.length]];
- bld.innerHTML=mock(p,1)+`<div class="bgl" style="background:${p.bg}"></div>`+mock(p,0);
- $('#hurl').textContent=slug(p.n)+'.com';
- st.forEach(clearTimeout);step(0);
- if(rm){step(2);return}
- bld.classList.remove('go');void bld.offsetWidth;bld.classList.add('go');
- st=[setTimeout(()=>step(1),1300),setTimeout(()=>step(2),3600)];
-};
-build();
-if(!rm)setInterval(build,7600);
+/* B2: vitrina del hero con las webs reales del portafolio */
+{
+ const hsh=$('#hsh'),cap=$('#hcap'),dots=$('#hdots');
+ const HS=[...document.querySelectorAll('#portafolio .pfc')].map(li=>({img:li.querySelector('img'),n:li.querySelector('h3').textContent,c:(li.querySelector('.pfn').textContent.split('·')[1]||'').trim(),u:li.querySelector('.pfb span').textContent})).filter(x=>x.img&&!x.img.classList.contains('tall'));
+ hsh.innerHTML=HS.map((x,i)=>`<img src="${x.img.getAttribute('src')}" alt="${x.img.alt}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async">`).join('');
+ dots.innerHTML=HS.map((x,i)=>`<button type="button" aria-label="Ver ${x.n}"></button>`).join('');
+ const imgs=[...hsh.children],bts=[...dots.children];let hi=-1,tm;
+ const show=k=>{hi=(k+HS.length)%HS.length;const x=HS[hi];
+  imgs.forEach((m,i)=>m.classList.toggle('on',i===hi));bts.forEach((d,i)=>{d.classList.toggle('on',i===hi);d.setAttribute('aria-current',i===hi?'true':'false')});
+  $('#hurl').textContent=x.u;$('#hcn').textContent=x.n;$('#hcs').textContent=x.c;
+  cap.classList.remove('sw');void cap.offsetWidth;cap.classList.add('sw');
+  const nx=imgs[(hi+1)%imgs.length];if(nx&&nx.loading==='lazy')nx.loading='eager'};
+ const auto=()=>{clearInterval(tm);if(!rm)tm=setInterval(()=>show(hi+1),4200)};
+ dots.addEventListener('click',e=>{const k=bts.indexOf(e.target.closest('button'));if(k>=0){show(k);auto()}});
+ show(0);auto();
+}
 
 /* C3: cortina con el scroll */
 const cw=$('#cw'),cur=$('#transformacion'),cst=[...$('#cst').children],cp=P[3];

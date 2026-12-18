@@ -7,7 +7,7 @@ Sitio web de **Tinto & Código**, estudio de diseño y desarrollo web a la medid
 ## Qué incluye
 
 - Pantalla de inicio: símbolos de código arman una taza, se llena de tinto hasta desbordarse y explota para revelar la web (con botón «Saltar intro»).
-- Portada con una web que se arma sola, del boceto del cliente a la web lista.
+- Portada con una vitrina de las webs reales del portafolio y un enlace para ver todos los trabajos.
 - Portafolio con 18 proyectos reales en 9 sectores, con filtro por sector y enlace a cada sitio.
 - Vitrina ilustrativa: del boceto del cliente a la web final (deslizar, lado a lado y alternar).
 - Planes que se abren como un paquete sellado («¿Por qué cuesta esto?») y muestran sus beneficios y una vista previa de la página. Cada plan incluye todo lo del anterior.
