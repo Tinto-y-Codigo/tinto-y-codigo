@@ -18,7 +18,8 @@ Es una sola página en HTML, CSS y JavaScript, sin dependencias.
 ## Marca
 
 - **Colores:** blanco `#FFFFFF`, crema `#F5EFE6`, tinta `#2B211C`, vino tinto `#7A1F2E`, roble `#8B5E3C` y madera `#C8A27C`.
-- **Letras:** Fraunces (títulos), Inter (textos) y JetBrains Mono (detalles de código).
+- **Letras:** Fraunces (títulos), Instrument Sans (textos), JetBrains Mono (detalles de código) y Caveat (notas a mano).
+- **Estilo:** fondo con textura de papel, colores planos, pocos efectos y textos con voz propia.
 - **Logo provisional:** el monograma «t&c», dibujado dentro de `index.html`.
 
 ## Archivos
