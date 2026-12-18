@@ -452,6 +452,12 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
 
 /* ===== Tinto &amp; Código: blanco, roble y vino tinto ===== */
 nav{background:rgba(255,255,255,.9)}
+nav ul a{position:relative;transition:color .25s,background .25s}
+nav ul a:hover{color:var(--ink);background:var(--bg2)}
+nav ul a.on{color:var(--sa);font-weight:600;background:#EEDFCB;box-shadow:inset 0 0 0 1px #E2CCB0}
+.lgw{display:grid}.lgw>*{grid-area:1/1;align-self:center}.secn{display:none}
+@media(max-width:860px){.lgw>span:first-child,.secn{transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}.secn{display:inline-flex;align-items:center;gap:7px;justify-self:start;padding:6px 12px 6px 10px;border-radius:999px;background:#EEDFCB;box-shadow:inset 0 0 0 1px #E2CCB0;font:600 14px Inter,sans-serif;color:var(--sa);opacity:0;transform:translateY(8px);pointer-events:none}.secn i{width:7px;height:7px;border-radius:50%;background:var(--sa);box-shadow:0 0 0 3px rgba(122,31,46,.15)}nav.sec .lgw>span:first-child{opacity:0;transform:translateY(-8px)}nav.sec .secn{opacity:1;transform:none}.secn.sw b{animation:hcIn .4s cubic-bezier(.2,.8,.2,1)}}
+nav ul a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:16px;height:2px;margin-left:-8px;border-radius:2px;background:var(--sa)}
 .logo{font:600 20px Fraunces,Georgia,serif;white-space:nowrap;letter-spacing:-.01em}
 .logo svg{width:54px;height:36px;margin:-4px 0;flex:none;transition:transform .3s}
 .logo code{font:700 17px 'JetBrains Mono',monospace;letter-spacing:-.02em}
@@ -581,7 +587,7 @@ requestAnimationFrame(frame)};requestAnimationFrame(frame)})();
 <div class="pg" id="pg"></div>
 <nav>
  <div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Tinto &amp; Código, inicio"><svg viewBox="4 26 92 62" aria-hidden="true"><text x="22" y="66" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="52" fill="var(--ink)">t</text><text x="50" y="70" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="50" fill="var(--sa)">&amp;</text><text x="80" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="40" fill="var(--ink)">c</text><path d="M12 82h76" stroke="var(--aq)" stroke-width="3" stroke-linecap="round"/></svg><span>tinto<em>&amp;</em><code>código</code></span></a>
+  <a class="logo" href="#inicio" aria-label="Tinto &amp; Código, inicio"><svg viewBox="4 26 92 62" aria-hidden="true"><text x="22" y="66" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="52" fill="var(--ink)">t</text><text x="50" y="70" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="50" fill="var(--sa)">&amp;</text><text x="80" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="40" fill="var(--ink)">c</text><path d="M12 82h76" stroke="var(--aq)" stroke-width="3" stroke-linecap="round"/></svg><span class="lgw"><span>tinto<em>&amp;</em><code>código</code></span><span class="secn" id="secn" aria-hidden="true"><i></i><b></b></span></span></a>
   <ul id="menu">
    <li><a href="#servicios">Servicios</a></li>
    <li><a href="#portafolio">Portafolio</a></li>
@@ -887,8 +893,9 @@ $('#f').addEventListener('submit',e=>{
 });
 
 const links=[...document.querySelectorAll('#menu a')];
-const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['servicios','portafolio','planes','cotiza','faq'].forEach(id=>ioN.observe(document.getElementById(id)));
+const navEl=document.querySelector('nav'),secn=$('#secn');
+const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;let cur=null;links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)cur=a});navEl.classList.toggle('sec',!!cur);if(cur&&secn.lastChild.textContent!==cur.textContent){secn.lastChild.textContent=cur.textContent;secn.classList.remove('sw');void secn.offsetWidth;secn.classList.add('sw')}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],main section[id],body>section[id]').forEach(el=>ioN.observe(el));
 
 /* D1: cotizador (precios de ejemplo) */
 const money=n=>'$'+(Math.round(n/10000)*10000).toLocaleString('es-CO');
