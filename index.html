@@ -330,7 +330,7 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
 @media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr);gap:16px}.ctx{order:2}.cst li:not(.on){display:none}.ctx h2,.cpct{display:none}}
 
 /* ===== D3 planes ===== */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{position:relative;overflow:hidden;display:grid;gap:16px;align-content:start;padding:30px 26px;border-radius:20px;background:var(--pan);border:1px solid var(--line);transition:transform .3s}
 .plan:hover{transform:translateY(-5px)}
@@ -342,6 +342,50 @@ html.cc input:not([type=range]):not([type=checkbox]):not([type=radio]),html.cc t
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--aq);border-bottom:2px solid var(--aq);transform:rotate(-45deg)}
 .plan .btn{margin-top:auto}
+/* paquete sellado: "¿Por qué cuesta esto?" */
+.plan .tag{font-size:13px;color:var(--mute);margin-top:-8px}
+.pk{position:relative}
+.pkb{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.pkb .bag{position:relative;display:grid;gap:6px;padding:30px 18px 18px;border-radius:16px;background:var(--bag);color:var(--bagc);overflow:hidden;box-shadow:0 14px 28px -18px rgba(43,33,28,.55),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pkb:hover .bag{transform:translateY(-3px) rotate(-.8deg)}
+.pkb:active .bag{transform:scale(.98)}
+.pkb .bag::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(120%)}}
+.pkb .tear{position:absolute;left:0;right:0;top:0;z-index:2;height:22px;background:var(--bagtop);border-radius:16px 16px 0 0;clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,92% 70%,88% 100%,84% 70%,80% 100%,76% 70%,72% 100%,68% 70%,64% 100%,60% 70%,56% 100%,52% 70%,48% 100%,44% 70%,40% 100%,36% 70%,32% 100%,28% 70%,24% 100%,20% 70%,16% 100%,12% 70%,8% 100%,4% 70%,0 100%);transform-origin:100% 0}
+.pkb .tear i{position:absolute;left:12px;top:3px;font:500 10px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.06em;color:var(--bagc);opacity:.75}
+.pkb b{font:600 20px Fraunces,Georgia,serif;letter-spacing:-.01em}
+.pkb small{font-size:13px;line-height:1.4;opacity:.85}
+.pkb .seal{justify-self:start;margin-top:4px;font:600 11px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:999px;border:1px dashed currentColor;opacity:.85}
+.pkb:focus-visible{outline:3px solid var(--sa);outline-offset:3px}
+.plan.opening .pkb .tear{animation:tear .55s cubic-bezier(.3,0,.3,1) forwards}
+@keyframes tear{30%{transform:rotate(-5deg) translateY(-2px)}100%{transform:translate(90px,-70px) rotate(24deg);opacity:0}}
+.plan.opening .pkb .bag{animation:puff .55s .3s forwards}
+@keyframes puff{35%{transform:scale(1.05) rotate(1deg)}100%{transform:scale(.88);opacity:0}}
+.spk{position:absolute;z-index:3;pointer-events:none;font:700 15px 'JetBrains Mono',monospace;animation:spk .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rr));opacity:0}}
+.pc{display:grid;gap:14px}
+.pc[hidden]{display:none}
+.pc .inc{justify-self:start;font:600 13px Inter,sans-serif;color:var(--sa);background:var(--soft);padding:6px 11px;border-radius:8px}
+.pc li{animation:liIn .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 70ms + .15s)}
+.pc li.nw{font-weight:600}
+@keyframes liIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.pv{position:relative;aspect-ratio:16/10.5;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 30px -22px rgba(43,33,28,.5)}
+.pv i{position:absolute;display:block;border-radius:3px;animation:pvIn .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 45ms)}
+@keyframes pvIn{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.pvl{font:500 12px 'JetBrains Mono',monospace;color:var(--mute);margin-top:-6px}
+/* premium: más espléndido */
+.plan.lux{background:radial-gradient(130% 90% at 100% 0,#8A2A3A 0%,#4A1A22 45%,#2A1418 100%);color:#F5EFE6;border:1px solid #5a2a33;box-shadow:0 30px 60px -30px rgba(122,31,46,.6)}
+.plan.lux::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 10%,rgba(232,205,180,.18),transparent 40%),radial-gradient(circle at 80% 90%,rgba(200,162,124,.14),transparent 45%)}
+.plan.lux>*{position:relative}
+.plan.lux .tag,.plan.lux>p,.plan.lux .pr2 small,.plan.lux .pvl{color:#E3D2C0}
+.plan.lux .pr2{background:linear-gradient(90deg,#F5EFE6,#E8CDB4,#C8A27C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.lux .pr2 small{-webkit-text-fill-color:#E3D2C0}
+.plan.lux .badge{background:linear-gradient(90deg,#C8A27C,#F1DCC4);color:#2A1418}
+.plan.lux li::before{border-color:#E8CDB4}
+.plan.lux .pc .inc{background:rgba(255,255,255,.1);color:#F1DCC4}
+.plan.lux .btn{background:linear-gradient(100deg,#E8CDB4,#C8A27C);color:#2A1418;box-shadow:0 10px 30px -12px rgba(200,162,124,.7)}
+.plan.lux .pkb:focus-visible{outline-color:#E8CDB4}
+@media(prefers-reduced-motion:reduce){.pkb .bag::after{display:none}}
 
 /* ===== D1 cotizador ===== */
 .qz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -625,7 +669,7 @@ requestAnimationFrame(frame)};requestAnimationFrame(frame)})();
 
 <section class="band" id="planes">
  <div class="wrap">
-  <div class="head"><div><h2>Planes</h2><p class="lead">Tres puntos de partida. Todos se pueden ajustar a lo que necesitas.</p></div></div>
+  <div class="head"><div><h2>Planes</h2><p class="lead">Cada plan trae todo lo del anterior y más. Vienen sellados: ábrelos para descubrir qué incluye cada uno y cómo se vería tu página.</p></div></div>
   <div class="plans" id="plans"></div>
   <p class="sample" style="margin-top:16px">Precios de ejemplo para mostrar el formato. Se reemplazan por tus precios reales.</p>
  </div>
@@ -865,14 +909,41 @@ $('#qSend').onclick=()=>{
  setTimeout(()=>$('#nm').focus({preventScroll:true}),700);
 };
 
-/* D3: planes (precios de ejemplo) */
+{/* D3: planes (precios de ejemplo), cada uno incluye todo lo del anterior */
 const PL=[
- {n:'Básico',p:1200000,d:'Para empezar a vender en internet.',f:['Landing page de una sección','Diseño adaptado a celular','Botón directo a WhatsApp','Dominio configurado'],t:0},
- {n:'Profesional',p:2500000,d:'La web completa de tu empresa.',f:['Hasta 5 páginas','Formulario de contacto','Optimizada para Google','Capacitación incluida','Un mes de soporte'],t:1,hot:1},
- {n:'Premium',p:4500000,d:'Tienda online lista para vender.',f:['Catálogo y carrito','Pagos en línea','Panel de inventario','Analítica de ventas','Un mes de soporte'],t:2}
+ {n:'Básico',p:1200000,tag:'Para empezar a vender en internet.',t:0,f:['Landing de una sola página','Diseño adaptado a celular','Botón directo a WhatsApp','Dominio configurado'],pv:'Así se vería tu landing'},
+ {n:'Profesional',p:2500000,tag:'La web completa de tu empresa.',t:1,hot:1,inc:'Todo lo del Básico, más:',f:['Hasta 5 páginas','Formulario de contacto','Optimizada para Google','Capacitación incluida','Un mes de soporte'],pv:'Así se vería tu web de 5 páginas'},
+ {n:'Premium',p:4500000,tag:'Tu tienda online, sin límites.',t:2,lux:1,inc:'Todo lo del Profesional, más:',f:['Tienda con catálogo y carrito','Pagos en línea: tarjeta, PSE y Nequi','Panel para manejar tu inventario','Analítica de ventas','Hasta 15 páginas','Animación de entrada a la medida','3 meses de soporte prioritario'],pv:'Así se vería tu tienda online'}
 ];
-$('#plans').innerHTML=PL.map(p=>`<article class="plan${p.hot?' hot':''}">${p.hot?'<span class="badge">Recomendado</span>':''}<h3>${p.n}</h3><p style="color:var(--mute)">${p.d}</p><div class="pr2">${money(p.p)} <small>desde</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'p':'g'}" data-plan="${p.t}">Elegir ${p.n}</button></article>`).join('');
-$('#plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const r=document.querySelectorAll('input[name=qtype]')[+b.dataset.plan];r.checked=true;$('#qPages').value=+b.dataset.plan===1?5:1;calc();document.getElementById('cotiza').scrollIntoView({behavior:rm?'auto':'smooth'})});
+const TOTAL=PL.map((p,i)=>PL.slice(0,i+1).reduce((n,q)=>n+q.f.length,0));
+const TEASE=['Ábrelo: trae '+TOTAL[0]+' beneficios y una vista previa de tu página.','Trae todo lo del Básico y '+PL[1].f.length+' beneficios más. '+TOTAL[1]+' en total.','La edición completa: '+TOTAL[2]+' beneficios. Todo lo que ofrecemos, en un solo plan.'];
+const SEAL=['sellado','sellado · el más pedido','✦ edición premium'];
+const BAG=[['#F5EFE6','#2B211C','#C8A27C'],['linear-gradient(135deg,#7A1F2E,#9A3343)','#fff','#5E1622'],['linear-gradient(135deg,#B08355,#E8CDB4 45%,#C8A27C 70%,#9A7048)','#2A1418','#8B5E3C']];
+/* vistas previas: [x,y,ancho,alto,color,redondeo] en % */
+const W='#7A1F2E',SO='#F6E9EA',CR='#F5EFE6',LN='#E9E0D3',IK='#2B211C',MU='#B9ADA2',WD='#C8A27C',OK='#8B5E3C';
+const BAR=[[0,0,100,8,'#EFE7DC'],[3,2.5,2,3,'#D9CCBB',9],[6.5,2.5,2,3,'#D9CCBB',9],[10,2.5,2,3,'#D9CCBB',9]];
+const PV=[
+ BAR.concat([[5,13,14,4,IK],[78,12,17,6,W,9],[5,22,90,34,SO,6],[10,29,48,6,IK],[10,38,34,4,MU],[10,46,22,6,W,9],[64,27,26,24,WD,6],[5,62,60,3,LN],[5,68,70,3,LN],[5,74,52,3,LN],[5,82,40,3,LN],[85,80,10,15,'#25D366',99]]),
+ BAR.concat([[5,13,12,4,IK],[40,13.5,8,3,MU],[50,13.5,8,3,MU],[60,13.5,8,3,MU],[70,13.5,8,3,MU],[80,12,15,6,W,9],[5,22,90,24,SO,6],[10,28,46,6,IK],[10,37,30,4,MU],[5,51,28,22,CR,6],[36,51,28,22,CR,6],[67,51,28,22,CR,6],[8,54,8,6,W,4],[39,54,8,6,W,4],[70,54,8,6,W,4],[8,64,20,3,MU],[39,64,20,3,MU],[70,64,20,3,MU],[5,79,58,7,'#fff',4],[5,79,58,7,LN,4],[66,79,29,7,W,9],[5,90,90,6,IK,3]]),
+ BAR.concat([[5,13,12,4,IK],[48,13.5,8,3,MU],[58,13.5,8,3,MU],[68,13.5,8,3,MU],[86,11.5,7,7,W,99],[91,10,4,4,WD,99],[5,21,90,17,'#3A1A1F',6],[9,25,36,5,'#F5EFE6'],[9,32,20,3,WD],[70,24,20,10,WD,6],
+  [5,42,28,22,CR,5],[36,42,28,22,CR,5],[67,42,28,22,CR,5],[5,42,28,12,WD,5],[36,42,28,12,'#D4B08A',5],[67,42,28,12,OK,5],[7,57,14,2.5,IK],[38,57,14,2.5,IK],[69,57,14,2.5,IK],[23,57,8,3,W,9],[54,57,8,3,W,9],[85,57,8,3,W,9],
+  [5,68,28,20,CR,5],[36,68,28,20,CR,5],[67,68,28,20,CR,5],[5,68,28,10,'#D4B08A',5],[36,68,28,10,OK,5],[67,68,28,10,WD,5],[7,81,14,2.5,IK],[38,81,14,2.5,IK],[69,81,14,2.5,IK],
+  [5,91,40,6,'#E9E0D3',4],[8,92.5,3,3,'#25D366',99],[13,92.5,3,3,W,99],[18,92.5,3,3,OK,99],[58,90.5,37,7,W,9]])
+];
+const pvHTML=i=>'<div class="pv" aria-hidden="true">'+PV[i].map((b,k)=>`<i style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%;background:${b[4]};${b[5]?'border-radius:'+b[5]+'px;':''}--i:${k}"></i>`).join('')+'</div>';
+$('#plans').innerHTML=PL.map((p,i)=>`<article class="plan${p.hot?' hot':''}${p.lux?' lux':''}">${p.hot?'<span class="badge">Recomendado</span>':p.lux?'<span class="badge">✦ Todo incluido</span>':''}<h3>${p.n}</h3><p class="tag">${p.tag}</p><div class="pr2">${money(p.p)} <small>desde</small></div>
+<div class="pk" style="--bag:${BAG[i][0]};--bagc:${BAG[i][1]};--bagtop:${BAG[i][2]}"><button type="button" class="pkb" aria-expanded="false" aria-controls="pc-${i}"><span class="tear" aria-hidden="true"><i>✂ abre aquí</i></span><span class="bag"><b>¿Por qué cuesta esto?</b><small>${TEASE[i]}</small><span class="seal">${SEAL[i]}</span></span></button></div>
+<div class="pc" id="pc-${i}" hidden>${pvHTML(i)}<p class="pvl">↑ ${p.pv}</p>${p.inc?`<p class="inc">${p.inc}</p>`:''}<ul>${p.f.map((x,k)=>`<li${p.inc?' class="nw"':''} style="--i:${k}">${x}</li>`).join('')}</ul></div>
+<button type="button" class="btn ${p.hot||p.lux?'p':'g'}" data-plan="${p.t}">Elegir ${p.n}</button></article>`).join('');
+const openPlan=card=>{const pk=card.querySelector('.pk'),pc=card.querySelector('.pc'),bt=card.querySelector('.pkb');if(!pk||card.classList.contains('opening'))return;bt.setAttribute('aria-expanded','true');
+ const show=()=>{pk.remove();pc.hidden=false;const l=pc.querySelector('.pvl');l&&l.setAttribute('tabindex','-1');l&&l.focus({preventScroll:true})};
+ if(rm){show();return}card.classList.add('opening');
+ const cr=card.getBoundingClientRect(),pr=pk.getBoundingClientRect(),G=['{','}','<','/>',';','✦','★','$'];
+ for(let k=0;k<14;k++){const e=document.createElement('span');e.className='spk';e.textContent=G[k%G.length];e.style.left=(pr.left-cr.left+pr.width*(.2+Math.random()*.6))+'px';e.style.top=(pr.top-cr.top+10)+'px';e.style.color=card.classList.contains('lux')?'#E8CDB4':k%2?'#7A1F2E':'#8B5E3C';e.style.setProperty('--dx',((Math.random()-.5)*220)+'px');e.style.setProperty('--dy',(-40-Math.random()*110)+'px');e.style.setProperty('--rr',((Math.random()-.5)*160)+'deg');card.appendChild(e);setTimeout(()=>e.remove(),950)}
+ setTimeout(show,820)};
+$('#plans').addEventListener('click',e=>{const pk=e.target.closest('.pkb');if(pk){openPlan(pk.closest('.plan'));return}
+ const b=e.target.closest('[data-plan]');if(!b)return;const r=document.querySelectorAll('input[name=qtype]')[+b.dataset.plan];r.checked=true;$('#qPages').value=+b.dataset.plan===1?5:+b.dataset.plan===2?15:1;calc();document.getElementById('cotiza').scrollIntoView({behavior:rm?'auto':'smooth'})});
+}
 
 /* D2: preguntas frecuentes */
 const FQ=[

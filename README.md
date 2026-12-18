@@ -10,7 +10,8 @@ Sitio web de **Tinto & Código**, estudio de diseño y desarrollo web a la medid
 - Portada con una web que se arma sola, del boceto del cliente a la web lista.
 - Portafolio con 18 proyectos reales en 9 sectores, con filtro por sector y enlace a cada sitio.
 - Vitrina ilustrativa: del boceto del cliente a la web final (deslizar, lado a lado y alternar).
-- Planes, cotizador interactivo, proceso, preguntas frecuentes y formulario de contacto.
+- Planes que se abren como un paquete sellado («¿Por qué cuesta esto?») y muestran sus beneficios y una vista previa de la página. Cada plan incluye todo lo del anterior.
+- Cotizador interactivo, proceso, preguntas frecuentes y formulario de contacto.
 
 Es una sola página en HTML, CSS y JavaScript, sin dependencias.
 
