@@ -557,7 +557,8 @@ h2{font-weight:500}
 .stackv::before{animation:none;inset:auto;left:18px;right:-14px;top:18px;bottom:-14px;border-radius:6px;background:#E6D5BF}
 .frame{border-radius:6px;box-shadow:0 0 0 1px #DCCBB5}
 .tilt{transform:none!important}
-.hero h1 .rot{letter-spacing:0;transform-origin:0 70%}
+.hero h1 .rl{white-space:nowrap}
+.hero h1 .rot{letter-spacing:0;transform-origin:0 70%;line-height:1}
 .hero h1 .rot::after{display:none}
 /* palabra del título: una letra para cada una */
 .w{display:inline-block;position:relative;white-space:nowrap;color:var(--sa);letter-spacing:0;line-height:1;vertical-align:baseline}
@@ -741,7 +742,7 @@ requestAnimationFrame(frame)};requestAnimationFrame(frame)})();
  <div class="wrap hg">
   <div class="txt">
    <p class="kick">Estudio de diseño y desarrollo web · Medellín</p>
-   <h1>La web de tu <span class="rot" id="rot">negocio</span>, hecha a mano y con un <em>tinto</em> de por medio.</h1>
+   <h1>La web de tu<br> <span class="rl"><span class="rot" id="rot">negocio</span>,</span> hecha a mano y con un <em>tinto</em> de por medio.</h1>
    <p class="lead">Nos sentamos contigo, nos cuentas qué vendes y a quién, y lo convertimos en una página que se parece a tu negocio y no a una plantilla. Así hemos hecho las 18 webs que ves al lado.</p>
    <div class="cta"><a class="btn p" href="#contacto">Cuéntanos tu idea</a><a class="tlink" href="#portafolio">o mira lo que hemos hecho <span aria-hidden="true">→</span></a></div>
    <p class="facts"><b>18</b> webs en línea <i></i> <b>9</b> sectores <i></i> hechas desde cero</p>
@@ -1168,7 +1169,9 @@ const WDS=[
 const wordH=w=>`<span class="w w-${w.k}">${w.h()}</span>`;
 
 const rot=$('#rot');let wi=0;
-if(rot){rot.innerHTML=wordH(WDS[0]);rot.setAttribute('aria-label','negocio')}
+if(rot){rot.innerHTML=wordH(WDS[0]);rot.setAttribute('aria-label','negocio');
+ const h1=rot.closest('h1');const fit=()=>{h1.style.minHeight='';const keep=rot.innerHTML;let m=0;for(const w of WDS){rot.innerHTML=wordH(w);m=Math.max(m,h1.getBoundingClientRect().height)}rot.innerHTML=keep;h1.style.minHeight=Math.ceil(m)+'px'};
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)})}
 if(live&&rot)setInterval(()=>{rot.className='rot out';setTimeout(()=>{wi=(wi+1)%WDS.length;rot.innerHTML=wordH(WDS[wi]);rot.setAttribute('aria-label',WDS[wi].n.toLowerCase());const w=rot.firstChild;if(WDS[wi].k==='tienda')w.classList.add('in');rot.className='rot in'},350)},2600);
 /* barra de progreso */
 const pg=$('#pg');
