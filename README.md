@@ -2,7 +2,7 @@
 
 Sitio web de **Tinto & Código**, estudio de diseño y desarrollo web a la medida.
 
-**Ver en línea:** https://bayronlondonoc.github.io/tinto-y-codigo/
+**Ver en línea:** https://tinto-y-codigo.github.io/tinto-y-codigo/
 
 ## Qué incluye
 
